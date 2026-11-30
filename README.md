@@ -54,13 +54,13 @@ Open http://localhost:8000.
 
 All endpoints accept and return JSON.
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/api/todos` | List all tasks (newest first) |
-| POST | `/api/todos` | Create a task |
-| PATCH | `/api/todos/{id}` | Update title, description and/or `is_completed` |
-| DELETE | `/api/todos/{id}` | Delete a task |
-| DELETE | `/api/todos/completed` | Delete all completed tasks |
+| Method | Endpoint               | Description                                     |
+| ------ | ---------------------- | ----------------------------------------------- |
+| GET    | `/api/todos`           | List all tasks (newest first)                   |
+| POST   | `/api/todos`           | Create a task                                   |
+| PATCH  | `/api/todos/{id}`      | Update title, description and/or `is_completed` |
+| DELETE | `/api/todos/{id}`      | Delete a task                                   |
+| DELETE | `/api/todos/completed` | Delete all completed tasks                      |
 
 **Create**
 
@@ -92,8 +92,8 @@ All endpoints accept and return JSON.
 
 ```json
 {
-  "message": "The title field is required.",
-  "errors": { "title": ["The title field is required."] }
+    "message": "The title field is required.",
+    "errors": { "title": ["The title field is required."] }
 }
 ```
 

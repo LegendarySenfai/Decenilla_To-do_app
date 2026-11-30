@@ -30,7 +30,10 @@ async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
             Accept: 'application/json',
             'Content-Type': 'application/json',
         },
-        body: options.body === undefined ? undefined : JSON.stringify(options.body),
+        body:
+            options.body === undefined
+                ? undefined
+                : JSON.stringify(options.body),
     });
 
     if (!response.ok) {
@@ -38,7 +41,9 @@ async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
 
         try {
             const data = (await response.json()) as ErrorBody;
-            const firstError = data.errors ? Object.values(data.errors)[0]?.[0] : undefined;
+            const firstError = data.errors
+                ? Object.values(data.errors)[0]?.[0]
+                : undefined;
             message = firstError ?? data.message ?? message;
         } catch {
             // Response was not JSON; keep the generic message.
@@ -60,7 +65,16 @@ function errorMessage(error: unknown): string {
 
 function CheckIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
     return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+            viewBox="0 0 24 24"
+            className={className}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={3.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
             <path d="M5 12.5l4.5 4.5L19 7.5" />
         </svg>
     );
@@ -68,7 +82,16 @@ function CheckIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
 
 function PencilIcon() {
     return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+            viewBox="0 0 24 24"
+            className="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
             <path d="M12 20h9" />
             <path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z" />
         </svg>
@@ -77,7 +100,16 @@ function PencilIcon() {
 
 function TrashIcon() {
     return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+            viewBox="0 0 24 24"
+            className="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
             <path d="M3 6h18" />
             <path d="M8 6V4h8v2" />
             <path d="M19 6l-1 14H6L5 6" />
@@ -88,7 +120,16 @@ function TrashIcon() {
 
 function NoteCheckIcon() {
     return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+            viewBox="0 0 24 24"
+            className="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
             <rect x="4" y="3" width="16" height="18" rx="3" />
             <path d="M8.5 12.5l2.5 2.5 4.5-5" />
         </svg>
@@ -97,7 +138,16 @@ function NoteCheckIcon() {
 
 function EmptyIcon() {
     return (
-        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+            viewBox="0 0 24 24"
+            className="h-7 w-7"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.6}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
             <rect x="5" y="3" width="14" height="18" rx="3" />
             <path d="M9 8h6M9 12h6M9 16h3" />
         </svg>
@@ -108,7 +158,11 @@ type TodoRowProps = {
     todo: Todo;
     busy: boolean;
     onToggle: (todo: Todo) => void;
-    onSave: (id: number, title: string, description: string) => Promise<boolean>;
+    onSave: (
+        id: number,
+        title: string,
+        description: string,
+    ) => Promise<boolean>;
     onDelete: (id: number) => void;
 };
 
@@ -148,7 +202,7 @@ function TodoRow({ todo, busy, onToggle, onSave, onDelete }: TodoRowProps) {
                         disabled={busy}
                         maxLength={255}
                         aria-label="Task title"
-                        className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-medium text-zinc-900 outline-none transition focus:border-zinc-400 focus:ring-2 focus:ring-zinc-200 disabled:opacity-60"
+                        className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-medium text-zinc-900 transition outline-none focus:border-zinc-400 focus:ring-2 focus:ring-zinc-200 disabled:opacity-60"
                     />
                     <input
                         value={note}
@@ -157,7 +211,7 @@ function TodoRow({ todo, busy, onToggle, onSave, onDelete }: TodoRowProps) {
                         maxLength={1000}
                         placeholder="Note (optional)"
                         aria-label="Task note"
-                        className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-700 outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-200 disabled:opacity-60"
+                        className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-700 transition outline-none placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-200 disabled:opacity-60"
                     />
                     <div className="flex justify-end gap-2 pt-1">
                         <button
@@ -195,7 +249,9 @@ function TodoRow({ todo, busy, onToggle, onSave, onDelete }: TodoRowProps) {
                 disabled={busy}
                 role="checkbox"
                 aria-checked={todo.is_completed}
-                aria-label={todo.is_completed ? 'Mark as active' : 'Mark as done'}
+                aria-label={
+                    todo.is_completed ? 'Mark as active' : 'Mark as done'
+                }
                 className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition disabled:cursor-not-allowed ${
                     todo.is_completed
                         ? 'border-amber-400 bg-amber-400 text-zinc-900'
@@ -207,16 +263,20 @@ function TodoRow({ todo, busy, onToggle, onSave, onDelete }: TodoRowProps) {
 
             <div className="min-w-0 flex-1">
                 <p
-                    className={`break-words text-sm font-medium leading-5 ${
-                        todo.is_completed ? 'text-zinc-400 line-through' : 'text-zinc-900'
+                    className={`text-sm leading-5 font-medium break-words ${
+                        todo.is_completed
+                            ? 'text-zinc-400 line-through'
+                            : 'text-zinc-900'
                     }`}
                 >
                     {todo.title}
                 </p>
                 {todo.description && (
                     <p
-                        className={`mt-1 break-words text-sm leading-5 ${
-                            todo.is_completed ? 'text-zinc-400 line-through' : 'text-zinc-500'
+                        className={`mt-1 text-sm leading-5 break-words ${
+                            todo.is_completed
+                                ? 'text-zinc-400 line-through'
+                                : 'text-zinc-500'
                         }`}
                     >
                         {todo.description}
@@ -289,11 +349,15 @@ export default function TodoPage() {
     }, [loadTodos]);
 
     const setBusy = (id: number, busy: boolean) => {
-        setBusyIds((current) => (busy ? [...current, id] : current.filter((value) => value !== id)));
+        setBusyIds((current) =>
+            busy ? [...current, id] : current.filter((value) => value !== id),
+        );
     };
 
     const replaceTodo = (updated: Todo) => {
-        setTodos((current) => current.map((todo) => (todo.id === updated.id ? updated : todo)));
+        setTodos((current) =>
+            current.map((todo) => (todo.id === updated.id ? updated : todo)),
+        );
     };
 
     const handleAdd = async (event: FormEvent<HTMLFormElement>) => {
@@ -338,14 +402,21 @@ export default function TodoPage() {
         }
     };
 
-    const handleSave = async (id: number, newTitle: string, newNote: string): Promise<boolean> => {
+    const handleSave = async (
+        id: number,
+        newTitle: string,
+        newNote: string,
+    ): Promise<boolean> => {
         setBusy(id, true);
         setError(null);
 
         try {
             const result = await api<{ data: Todo }>(`/todos/${id}`, {
                 method: 'PATCH',
-                body: { title: newTitle, description: newNote.trim() === '' ? null : newNote },
+                body: {
+                    title: newTitle,
+                    description: newNote.trim() === '' ? null : newNote,
+                },
             });
             replaceTodo(result.data);
 
@@ -378,7 +449,9 @@ export default function TodoPage() {
         setError(null);
 
         try {
-            await api<{ deleted: number }>('/todos/completed', { method: 'DELETE' });
+            await api<{ deleted: number }>('/todos/completed', {
+                method: 'DELETE',
+            });
             setTodos((current) => current.filter((todo) => !todo.is_completed));
         } catch (err) {
             setError(errorMessage(err));
@@ -387,7 +460,10 @@ export default function TodoPage() {
         }
     };
 
-    const activeCount = useMemo(() => todos.filter((todo) => !todo.is_completed).length, [todos]);
+    const activeCount = useMemo(
+        () => todos.filter((todo) => !todo.is_completed).length,
+        [todos],
+    );
     const completedCount = todos.length - activeCount;
 
     const visibleTodos = useMemo(() => {
@@ -404,14 +480,23 @@ export default function TodoPage() {
 
     const emptyContent = (): { heading: string; text: string } => {
         if (todos.length === 0) {
-            return { heading: 'No tasks yet', text: 'Add your first task above to get started.' };
+            return {
+                heading: 'No tasks yet',
+                text: 'Add your first task above to get started.',
+            };
         }
 
         if (filter === 'active') {
-            return { heading: 'All caught up', text: 'You have no active tasks.' };
+            return {
+                heading: 'All caught up',
+                text: 'You have no active tasks.',
+            };
         }
 
-        return { heading: 'Nothing completed yet', text: 'Finished tasks will show up here.' };
+        return {
+            heading: 'Nothing completed yet',
+            text: 'Finished tasks will show up here.',
+        };
     };
 
     const empty = emptyContent();
@@ -427,13 +512,21 @@ export default function TodoPage() {
                             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400 text-zinc-900 shadow-sm">
                                 <NoteCheckIcon />
                             </span>
-                            <h1 className="text-lg font-semibold tracking-tight">To-Do List</h1>
+                            <h1 className="text-lg font-semibold tracking-tight">
+                                To-Do List
+                            </h1>
                         </div>
 
                         <p className="text-sm text-zinc-500" aria-live="polite">
-                            <span className="font-medium text-zinc-900">{activeCount}</span> active
+                            <span className="font-medium text-zinc-900">
+                                {activeCount}
+                            </span>{' '}
+                            active
                             <span className="mx-1.5 text-zinc-300">·</span>
-                            <span className="font-medium text-zinc-900">{completedCount}</span> completed
+                            <span className="font-medium text-zinc-900">
+                                {completedCount}
+                            </span>{' '}
+                            completed
                         </p>
                     </div>
                 </header>
@@ -478,7 +571,9 @@ export default function TodoPage() {
                             className="mt-2 w-full bg-transparent text-sm text-zinc-600 outline-none placeholder:text-zinc-400 disabled:opacity-60"
                         />
                         <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3">
-                            <span className="text-xs text-zinc-400">Press Enter to add</span>
+                            <span className="text-xs text-zinc-400">
+                                Press Enter to add
+                            </span>
                             <button
                                 type="submit"
                                 disabled={adding || title.trim() === ''}
@@ -490,7 +585,11 @@ export default function TodoPage() {
                     </form>
 
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                        <div role="tablist" aria-label="Filter tasks" className="inline-flex rounded-xl border border-zinc-200 bg-zinc-100 p-1">
+                        <div
+                            role="tablist"
+                            aria-label="Filter tasks"
+                            className="inline-flex rounded-xl border border-zinc-200 bg-zinc-100 p-1"
+                        >
                             {FILTERS.map((item) => (
                                 <button
                                     key={item.value}
@@ -544,8 +643,12 @@ export default function TodoPage() {
                             <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-400">
                                 <EmptyIcon />
                             </span>
-                            <p className="text-sm font-medium text-zinc-800">{empty.heading}</p>
-                            <p className="mt-1 text-sm text-zinc-500">{empty.text}</p>
+                            <p className="text-sm font-medium text-zinc-800">
+                                {empty.heading}
+                            </p>
+                            <p className="mt-1 text-sm text-zinc-500">
+                                {empty.text}
+                            </p>
                         </div>
                     ) : (
                         <ul className="space-y-2.5">
